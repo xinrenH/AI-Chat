@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灵感织机 - 设计稿原型</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --chat-bg: #ffffff;
+      --user-bubble: #e9f2fa;
+      --ai-bubble: #ffffff;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --accent: #4b6c8e;
+      --accent-light: #eef2f7;
+      --shadow: 0 4px 12px rgba(0,0,0,0.05);
+      --radius: 18px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #e8ecf1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+    .phone-frame {
+      max-width: 480px;
+      width: 100%;
+      background: var(--chat-bg);
+      border-radius: 32px;
+      box-shadow: var(--shadow), 0 12px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 85vh;
+      max-height: 750px;
+    }
+    .chat-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .chat-header h2 {
+      font-size: 1.25rem;
+      font-weight: 650;
+      color: #1a2533;
+    }
+    .chat-header .desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.15rem;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 1.2rem 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      background: #fafbfc;
+    }
+    .message {
+      max-width: 90%;
+      display: flex;
+      flex-direction: column;
+    }
+    .message.user {
+      align-self: flex-end;
+    }
+    .message.assistant {
+      align-self: flex-start;
+    }
+    .bubble {
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .user .bubble {
+      background: var(--user-bubble);
+      border-bottom-right-radius: 6px;
+    }
+    .assistant .bubble {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 6px;
+    }
+    .bubble p { margin-bottom: 0.4rem; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble strong { color: #1e2b3c; }
+    .transition-note {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 0.2rem;
+      font-style: italic;
+      padding-left: 0.5rem;
+    }
+    .markdown-preview {
+      background: #f0f4f8;
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 0.9rem;
+      margin-top: 0.4rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      color: #1e293b;
+    }
+    .chat-footer {
+      padding: 0.8rem 1rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .chat-footer input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .chat-footer button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .quick-actions {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem 0.8rem;
+      flex-wrap: wrap;
+    }
+    .quick-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .reset-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 24px;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      margin-right: 0.4rem;
+      cursor: pointer;
+    }
+    .export-btn {
+      background: #1e293b;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+      margin-left: 0.5rem;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="chat-header">
+      <h2>🧵 灵感织机</h2>
+      <div class="desc">总控 · 意图拆解 · 专业Agent引导</div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <!-- 动态插入消息 -->
+    </div>
+    <div class="quick-actions" id="quickActions">
+      <button class="quick-btn" data-msg="我想做一个能根据宋词自动生成唯美视频的网站">🖥️ App想法</button>
+      <button class="quick-btn" data-msg="我想做一个AI短视频，古风美女在雨中弹古筝">🎬 AI视频创意</button>
+      <button class="quick-btn" data-msg="我想写一本推理小说，主角是盲人侦探">📖 互动小说</button>
+    </div>
+    <div class="chat-footer">
+      <div class="toolbar">
+        <button class="reset-btn" id="resetBtn">↺ 重置</button>
+        <button class="export-btn" id="exportBtn">↓ 导出MD</button>
+      </div>
+      <input type="text" id="userInput" placeholder="说说你的想法..." autofocus>
+      <button id="sendBtn">发送</button>
+    </div>
+  </div>
+
+  <script>
+    // 简单的模拟对话引擎
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const quickBtns = document.querySelectorAll('.quick-btn');
+
+    // 对话状态机
+    let conversationState = 'init'; // init, intent_detected, product_agent, art_agent, summary_shown
+    let currentSubAgent = null;
+
+    function addMessage(role, content, extra = null) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${role}`;
+      let bubbleHtml = `<div class="bubble">${content.replace(/\n/g, '<br>')}</div>`;
+      if (extra) bubbleHtml += extra;
+      msgDiv.innerHTML = bubbleHtml;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addTransition(text) {
+      const div = document.createElement('div');
+      div.className = 'message assistant';
+      div.innerHTML = `<div class="bubble" style="color:#4a627a; font-style:italic;">${text}</div><div class="transition-note">🔁 正在切换专业Agent...</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function simulateTyping(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function handleUserMessage(message) {
+      if (!message.trim()) return;
+      addMessage('user', message);
+      userInput.value = '';
+      userInput.disabled = true;
+      sendBtn.disabled = true;
+
+      // 模拟延迟
+      await simulateTyping(800);
+
+      const msgLower = message.toLowerCase();
+
+      if (conversationState === 'init') {
+        // 意图识别
+        if (msgLower.includes('app') || msgLower.includes('网站') || msgLower.includes('工具') || msgLower.includes('平台') || msgLower.includes('产品')) {
+          addMessage('assistant', '我理解你最终想要的是一个<strong>在线工具/平台</strong>，这本质上是一个<strong>产品构想</strong>。让我请出我们的数字产品经理来和你一起梳理清楚。');
+          addTransition('总控 → 数字产品经理');
+          currentSubAgent = 'product';
+          conversationState = 'intent_detected';
+          // 产品经理第一问
+          await simulateTyping(1000);
+          addMessage('assistant', '嗨，我是这里的PM。我们把这个想法拆一拆：<br>你设想的这个工具，<strong>最主要的用户是谁</strong>？是创作者、普通用户还是特定行业的人？');
+        } else if (msgLower.includes('视频') || msgLower.includes('短片') || msgLower.includes('动画') || msgLower.includes('ai视频') || msgLower.includes('画面')) {
+          addMessage('assistant', '这听起来是一个<strong>视觉创意构思</strong>，你想创作一段视频或短片。让我切换艺术创意总监来引导你。');
+          addTransition('总控 → 艺术创意总监');
+          currentSubAgent = 'art';
+          conversationState = 'intent_detected';
+          await simulateTyping(1000);
+          addMessage('assistant', '嗨，我是创意总监。我们来聊聊画面感：<br>你想通过这个视频传达什么样的<strong>情绪或氛围</strong>？是唯美、悬疑、热血还是其他？');
+        } else if (msgLower.includes('小说') || msgLower.includes('故事') || msgLower.includes('写')) {
+          // MVP范围外但给友好提示
+          addMessage('assistant', '这是一个<strong>内容创作</strong>方向，目前我们的资深编辑还在培训中（MVP暂未开放）。不过我可以尝试用通用思路帮你梳理，或者你也可以试试其他方向的创意。');
+          conversationState = 'init'; // 保持初始状态可再试
+        } else {
+          addMessage('assistant', '我没能完全确认具体方向，你能再多描述一些吗？比如是偏向<strong>做产品工具</strong>，还是<strong>创作视频/视觉内容</strong>？');
+        }
+      } else if (conversationState === 'intent_detected' && currentSubAgent === 'product') {
+        // 产品经理对话流程
+        if (!localStorage.getItem('pm_step')) localStorage.setItem('pm_step', '1');
+        let step = localStorage.getItem('pm_step');
+        if (step === '1') {
+          addMessage('assistant', '明白了。那么，这个工具<strong>最核心的一个使用场景</strong>是什么？请用一句话描述用户会在什么情况下打开它。');
+          localStorage.setItem('pm_step', '2');
+        } else if (step === '2') {
+          addMessage('assistant', '很好。现在挑战一下：<strong>为什么这件事目前没有人做得很好？</strong>你觉得最大的差异点或难点在哪？');
+          localStorage.setItem('pm_step', '3');
+        } else if (step === '3') {
+          // 生成总结
+          addMessage('assistant', '聊得很清楚了，我帮你总结一下核心要点：');
+          const summary = `**「宋词成画」产品方案概要**  
+- **一句话定位**：把宋词自动演绎成唯美短视频的AI创作平台  
+- **目标用户**：古风内容创作者、诗词教育者  
+- **核心功能范围**：输入词作 → AI生成分镜脚本 → 在线生成视频草稿 → 导出高清版  
+- **关键假设**：用户愿意为高质量风格化视频付费`
+          const extra = `<div class="markdown-preview">${summary}</div>`;
+          const msgDiv = document.createElement('div');
+          msgDiv.className = 'message assistant';
+          msgDiv.innerHTML = `<div class="bubble"><p>这是我为你梳理的方案草稿：</p></div>${extra}`;
+          chatMessages.appendChild(msgDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          // 显示导出按钮
+          exportBtn.style.display = 'inline-block';
+          conversationState = 'summary_shown';
+          localStorage.removeItem('pm_step');
+        }
+      } else if (conversationState === 'intent_detected' && currentSubAgent === 'art') {
+        if (!localStorage.getItem('art_step')) localStorage.setItem('art_step', '1');
+        let step = localStorage.getItem('art_step');
+        if (step === '1') {
+          addMessage('assistant', '好的，情绪基调需要先定下来。那么，<strong>第一个关键画面或镜头</strong>你脑海中有没有闪现？哪怕是一个模糊的意象。');
+          localStorage.setItem('art_step', '2');
+        } else if (step === '2') {
+          addMessage('assistant', '很有画面感。如果只能保留<strong>三个视觉元素</strong>来代表这个视频，你会选哪三个？');
+          localStorage.setItem('art_step', '3');
+        } else if (step === '3') {
+          const summary = `**AI短视频「雨巷·古筝」方案**  
+- **核心情绪**：清冷唯美、略带寂寥  
+- **关键画面1**：雨中古巷，女子背影，油纸伞  
+- **关键画面2**：特写手指拨动古筝琴弦，雨滴溅落  
+- **推荐风格**：新中式水墨淡彩，4K，慢镜头  
+- **时长**：约30秒短视频`
+          const extra = `<div class="markdown-preview">${summary}</div>`;
+          const msgDiv = document.createElement('div');
+          msgDiv.className = 'message assistant';
+          msgDiv.innerHTML = `<div class="bubble"><p>视觉概念已经很清晰了，看看这个方案：</p></div>${extra}`;
+          chatMessages.appendChild(msgDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          exportBtn.style.display = 'inline-block';
+          conversationState = 'summary_shown';
+          localStorage.removeItem('art_step');
+        }
+      } else if (conversationState === 'summary_shown') {
+        addMessage('assistant', '方案已生成，你可以导出 Markdown 文件。如果想调整某些细节，直接告诉我，或者重置开始新想法。');
+      }
+
+      userInput.disabled = false;
+      sendBtn.disabled = false;
+      userInput.focus();
+    }
+
+    function resetChat() {
+      chatMessages.innerHTML = '';
+      conversationState = 'init';
+      currentSubAgent = null;
+      exportBtn.style.display = 'none';
+      localStorage.removeItem('pm_step');
+      localStorage.removeItem('art_step');
+      // 总控开场白
+      addMessage('assistant', '你好，我是「灵感织机」的导航员。<br>无论你有什么想法——一个 App 的点子、一段视频的脑洞、一个故事的雏形，都可以先告诉我。<br><strong>请告诉我，你的想法是什么？</strong>');
+    }
+
+    // 事件绑定
+    sendBtn.addEventListener('click', () => handleUserMessage(userInput.value));
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleUserMessage(userInput.value);
+    });
+    resetBtn.addEventListener('click', resetChat);
+    exportBtn.addEventListener('click', () => {
+      // 模拟导出
+      const lastSummary = document.querySelector('.markdown-preview');
+      if (lastSummary) {
+        const content = lastSummary.innerText;
+        const blob = new Blob([content + '\n\n推荐工具：即梦AI / VSCode + Cursor'], {type: 'text/markdown'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '灵感织机方案.md';
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        alert('暂无方案可导出');
+      }
+    });
+
+    quickBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (conversationState !== 'init') {
+          alert('请先重置对话再开始新想法，保持流程清晰。');
+          return;
+        }
+        handleUserMessage(btn.dataset.msg);
+      });
+    });
+
+    // 初始状态
+    resetChat();
+  </script>
+</body>
+</html>

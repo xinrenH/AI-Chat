@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灵感织机 - 产品需求文档 (PRD)</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #212529;
+      --text-secondary: #495057;
+      --border: #dee2e6;
+      --accent: #4a6fa5;
+      --accent-light: #e9f0f9;
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1e2b3c;
+      margin-bottom: 0.3rem;
+    }
+    header .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    .meta-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .meta-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #6c757d;
+      text-transform: uppercase;
+    }
+    .meta-value {
+      font-size: 1rem;
+    }
+    section {
+      margin-bottom: 2.5rem;
+    }
+    h2 {
+      font-size: 1.7rem;
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      color: #1e2b3c;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin: 1.2rem 0 0.5rem;
+      color: #2c3e50;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    ul, ol {
+      margin: 0.5rem 0 0.8rem 1.5rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+    strong {
+      color: #1a2b3c;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--accent-light);
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      font-weight: 600;
+    }
+    td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .mvp-tag {
+      background: #198754;
+      color: white;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    .no-go {
+      color: #dc3545;
+      font-weight: 600;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>灵感织机 — AI 创意梳理助手</h1>
+      <div class="subtitle">产品需求文档 (PRD) 雏形 · V2.0</div>
+    </header>
+
+    <div class="meta-box">
+      <div class="meta-item"><span class="meta-label">版本</span><span class="meta-value">V2.0</span></div>
+      <div class="meta-item"><span class="meta-label">更新日期</span><span class="meta-value">2026-05-12</span></div>
+      <div class="meta-item"><span class="meta-label">状态</span><span class="meta-value">初稿 / MVP 界定</span></div>
+      <div class="meta-item"><span class="meta-label">核心架构</span><span class="meta-value">总控意图拆解 + 专业子Agent</span></div>
+    </div>
+
+    <!-- 1. 产品定位 -->
+    <section>
+      <h2>1. 产品定位与一句话描述</h2>
+      <div class="card">
+        <p>用户只需说出脑中模糊的创作想法，AI 总控先<strong>拆解意图</strong>，再自动切换为对应领域的<strong>专业子Agent</strong>（如产品经理、艺术总监等），通过多轮引导对话，帮用户将想法梳理成清晰、结构化的方案，最后导出 Markdown 文件，并推荐专业制作工具和提示词。</p>
+      </div>
+    </section>
+
+    <!-- 2. 目标用户 -->
+    <section>
+      <h2>2. 目标用户画像</h2>
+      <div class="card">
+        <h3>画像 A：什么都想做的个体创造者 阿哲</h3>
+        <ul>
+          <li><strong>年龄：</strong>23–35 岁</li>
+          <li><strong>特征：</strong>脑子里同时飘着 App 点子、短视频脚本、小说开头，但每次都不知道从哪下手</li>
+          <li><strong>痛点：</strong>想法在不同领域横跳，没人帮他区分“该用哪套思维来梳理”</li>
+          <li><strong>典型输入：</strong>“我想做一个AI视频，古风美女弹古筝，画面要唯美”；“我想写一本推理小说，主角是盲人侦探”</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>画像 B：非技术背景的跨界尝试者 小雅</h3>
+        <ul>
+          <li><strong>年龄：</strong>28–40 岁</li>
+          <li><strong>特征：</strong>有行业经验，想做个工具或内容产品，但不知道需要哪些专业角色来帮自己拆解</li>
+          <li><strong>痛点：</strong>说不清自己的需求到底是“产品设计”还是“内容策划”</li>
+          <li><strong>目标：</strong>快速获得一套专业、可执行的行动方案，并被告知“下一步用什么工具能落地”</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 核心功能模块 -->
+    <section>
+      <h2>3. 核心功能模块（全量设想）</h2>
+      <div class="card">
+        <h3>3.1 总控对话与意图拆解</h3>
+        <p>开场欢迎语：“请告诉我，你的想法是什么？”，总控 Agent 先进行意图归类（产品/工具、视频/动画、写作/小说等），并以自然语言反馈。</p>
+      </div>
+      <div class="card">
+        <h3>3.2 专业子 Agent 库</h3>
+        <table>
+          <tr><th>子Agent 角色</th><th>适用方向</th><th>引导风格</th></tr>
+          <tr><td>数字产品经理</td><td>App、SaaS、工具、平台</td><td>追问用户、场景、核心功能、MVP范围</td></tr>
+          <tr><td>艺术创意总监</td><td>AI视频、短片、视觉概念</td><td>追问风格、情绪、关键画面、节奏</td></tr>
+          <tr><td>资深编辑/策划</td><td>小说、剧本、系列内容</td><td>追问核心冲突、人物弧光、世界观</td></tr>
+          <tr><td>品牌设计师（后期）</td><td>Logo、品牌视觉系统</td><td>追问品牌个性、受众感知、色彩倾向</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>3.3 多轮对话与方案生成</h3>
+        <p>子Agent 通过追问、挑战、总结收窄方向，最终生成结构化 Markdown 方案（定位、用户、核心概念、功能/视觉描述等）。</p>
+      </div>
+      <div class="card">
+        <h3>3.4 导出与工具推荐</h3>
+        <p>一键导出 .md 文件，并附加推荐工具列表和可直接使用的提示词。</p>
+      </div>
+    </section>
+
+    <!-- 4. MVP -->
+    <section>
+      <h2>4. MVP 最小可用版本 <span class="mvp-tag">STRICT</span></h2>
+      <div class="card">
+        <table>
+          <tr><th>编号</th><th>功能</th><th>说明</th></tr>
+          <tr><td>F1</td><td>总控对话界面</td><td>单页，开场白：“请告诉我，你的想法。”</td></tr>
+          <tr><td>F2</td><td>意图识别与切换</td><td>支持“产品/工具”和“视频/视觉创意”两类，给出明确过渡语。</td></tr>
+          <tr><td>F3</td><td>子Agent：数字产品经理</td><td>系统 prompt 设定为产品经理引导模式</td></tr>
+          <tr><td>F4</td><td>子Agent：艺术创意总监</td><td>系统 prompt 设定为视觉创意指导</td></tr>
+          <tr><td>F5</td><td>多轮对话与中途总结</td><td>关键节点主动小结</td></tr>
+          <tr><td>F6</td><td>方案生成与预览</td><td>Markdown 格式方案在对话气泡中展示</td></tr>
+          <tr><td>F7</td><td>导出 Markdown 文件</td><td>下载 .md 文件，包含工具推荐版块</td></tr>
+          <tr><td>F8</td><td>工具推荐与提示词</td><td>自动附加推荐工具和起步提示词</td></tr>
+          <tr><td>F9</td><td>会话重置</td><td>清除对话，返回总控状态</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 不做的东西 -->
+    <section>
+      <h2>5. 初期坚决不做的东西</h2>
+      <div class="card">
+        <ul>
+          <li class="no-go">❌ “产品/工具”和“视频/视觉”之外的精细领域子Agent（写作小说等暂不做）</li>
+          <li class="no-go">❌ 多模态输入（图片、语音）</li>
+          <li class="no-go">❌ 用户注册/登录系统</li>
+          <li class="no-go">❌ 历史记录列表、多会话管理（仅保留当前会话暂存）</li>
+          <li class="no-go">❌ 方案的二次深度编辑（仅支持对话修改后重生成）</li>
+          <li class="no-go">❌ 分享链接、协作功能</li>
+          <li class="no-go">❌ 任何付费或点数限制</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 蓝图 -->
+    <section>
+      <h2>6. 页面与交互施工蓝图</h2>
+      <div class="card">
+        <p><strong>布局：</strong>顶部标题栏，消息区域（包含开场白、意图识别过渡、子Agent对话、方案预览），底部输入区及重置/导出按钮。</p>
+        <p><strong>关键交互示例：</strong></p>
+        <ol>
+          <li>用户打开网页 → AI：“请告诉我，你的想法。”</li>
+          <li>用户输入模糊想法 → 总控识别意图并告知切换专家。</li>
+          <li>子Agent 接管，开始专业提问。</li>
+          <li>5-10轮后 → 子Agent 主动总结方案。</li>
+          <li>用户确认 → 预览 Markdown 方案，点击导出 .md 文件。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 指标 -->
+    <section>
+      <h2>7. 成功指标</h2>
+      <div class="card">
+        <ul>
+          <li>首次对话完成率 ≥ 40%</li>
+          <li>意图识别准确率 ≥ 75%</li>
+          <li>导出率 ≥ 20%</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

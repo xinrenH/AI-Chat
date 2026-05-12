@@ -1,0 +1,70 @@
+{
+  "sessions": [
+    {
+      "sessionId": "demo_session_001",
+      "state": "summary_shown",
+      "intentType": "visual",
+      "subAgent": "art_director",
+      "round": 4,
+      "summaryMarkdown": "# 视觉创意方案草稿\n\n- 方向：视频/视觉创作\n- 核心情绪：清冷唯美\n- 关键画面：雨中古筝特写"
+    },
+    {
+      "sessionId": "d977a6207d32495f",
+      "state": "agent_rounds",
+      "intentType": "product",
+      "subAgent": "product_manager",
+      "round": 2,
+      "summaryMarkdown": null
+    }
+  ],
+  "messages": [
+    {
+      "sessionId": "demo_session_001",
+      "role": "assistant",
+      "content": "你好，我是「灵感织机」导航员。请告诉我，你的想法是什么？",
+      "ts": 1715500000000
+    },
+    {
+      "sessionId": "demo_session_001",
+      "role": "user",
+      "content": "我想做一个AI短视频，古风美女在雨中弹古筝",
+      "ts": 1715500001000
+    },
+    {
+      "sessionId": "demo_session_001",
+      "role": "assistant",
+      "content": "我已生成方案草稿。你可以继续补充，或导出 Markdown。",
+      "ts": 1715500002000
+    },
+    {
+      "sessionId": "d977a6207d32495f",
+      "role": "assistant",
+      "content": "你好，我是「灵感织机」导航员。请告诉我，你的想法是什么？",
+      "ts": 1778576097661
+    },
+    {
+      "sessionId": "d977a6207d32495f",
+      "role": "user",
+      "content": "I want an app idea",
+      "ts": 1778576097661
+    },
+    {
+      "sessionId": "d977a6207d32495f",
+      "role": "assistant",
+      "content": "已识别为产品方向，我将切换到产品经理模式。你设想的主要用户是谁？",
+      "ts": 1778576097661
+    },
+    {
+      "sessionId": "d977a6207d32495f",
+      "role": "user",
+      "content": "target users are creators",
+      "ts": 1778576097667
+    },
+    {
+      "sessionId": "d977a6207d32495f",
+      "role": "assistant",
+      "content": "继续聚焦产品：这个工具最核心的使用场景是什么？",
+      "ts": 1778576097667
+    }
+  ]
+}
