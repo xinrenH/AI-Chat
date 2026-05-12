@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Python virtual env
+.venv/
+venv/
+
+# Frontend build output
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
